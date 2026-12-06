@@ -1,0 +1,51 @@
+
+{
+  "name": "hse-smart-system-ney-riz",
+  "version": "1.0.0",
+  "description": "Offline desktop wrapper for HSE Smart System Neyriz",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "pack": "electron-builder --dir --win"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "ir.neyriz.hse.smartsystem",
+    "productName": "HSE Smart System Neyriz",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "سامانه هوشمند HSE سیمان سفید نی‌ریز",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
